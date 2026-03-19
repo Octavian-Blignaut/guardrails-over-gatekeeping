@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Service Portal — Guardrails over Gatekeeping</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────────────── -->
+  <header>
+    <div class="hero">
+      <div class="stick-figure" title="Happy developer 🎉">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="arms"></div>
+        <div class="legs"></div>
+      </div>
+      <div class="hero-text">
+        <h1>Self-Service Portal</h1>
+        <p class="tagline">The right path is the easiest path ✅</p>
+        <p class="subtitle">Python + AWS CDK — deploy secure infrastructure with one command</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── "New Way" branching tree ──────────────────────────────── -->
+    <section class="tree-section">
+      <h2>New Way — Infrastructure Menu</h2>
+      <p class="section-desc">Select any combination of resources. Guardrails are baked in by default.</p>
+
+      <div class="tree">
+        <!-- Root node -->
+        <div class="tree-root">
+          <div class="node root-node">
+            <span class="node-icon">⚙️</span>
+            <span>Python + AWS CDK</span>
+          </div>
+          <div class="tree-connector vertical"></div>
+        </div>
+
+        <!-- Branch row -->
+        <div class="tree-branches">
+          <div class="branch-connector"></div>
+
+          {% for stack in stacks %}
+          <div class="branch">
+            <div class="node leaf-node {{ stack.id }}">
+              <span class="node-icon">{{ stack.icon }}</span>
+              <span class="node-title">{{ stack.name }}</span>
+              <span class="checkmark" title="{{ stack.description }}">✅</span>
+            </div>
+            <p class="node-desc">{{ stack.description }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Deploy CTA ─────────────────────────────────────────────── -->
+    <section class="deploy-section">
+      <h2>Deploy</h2>
+      <p>All stacks are pre-configured with security guardrails. Run one command to deploy:</p>
+      <pre class="code-block"><code>cdk deploy --all</code></pre>
+      <p>Or deploy individual stacks:</p>
+      <div class="deploy-buttons">
+        {% for stack in stacks %}
+        <button class="deploy-btn" data-stack="{{ stack.id }}">
+          Deploy {{ stack.name }}
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Guardrails over Gatekeeping &mdash; secure by default, productive by design.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.deploy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.getAttribute('data-stack');
+        var name = id.charAt(0).toUpperCase() + id.slice(1);
+        alert('Run: cdk deploy ' + name + 'Stack');
+      });
+    });
+  </script>
+</body>
+</html>

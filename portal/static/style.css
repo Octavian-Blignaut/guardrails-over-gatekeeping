@@ -1,0 +1,320 @@
+/* ── Reset & base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:   #2ea44f;
+  --blue:    #0969da;
+  --bg:      #f6f8fa;
+  --surface: #ffffff;
+  --border:  #d0d7de;
+  --text:    #1f2328;
+  --muted:   #656d76;
+  --radius:  8px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header / Hero ─────────────────────────────────────────────── */
+header {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  color: #e6edf3;
+  padding: 3rem 2rem;
+}
+
+.hero {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+/* Stick figure */
+.stick-figure {
+  flex-shrink: 0;
+  position: relative;
+  width: 60px;
+  height: 100px;
+}
+
+.stick-figure .head {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.stick-figure .body {
+  width: 3px;
+  height: 30px;
+  background: var(--green);
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.stick-figure .arms {
+  width: 54px;
+  height: 3px;
+  background: var(--green);
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Arms raised in a "happy" V shape */
+.stick-figure .arms::before,
+.stick-figure .arms::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 3px;
+  background: var(--green);
+  top: 0;
+}
+
+.stick-figure .arms::before {
+  right: 27px;
+  transform-origin: right center;
+  transform: rotate(-40deg);
+}
+
+.stick-figure .arms::after {
+  left: 27px;
+  transform-origin: left center;
+  transform: rotate(40deg);
+}
+
+.stick-figure .legs {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.stick-figure .legs::before,
+.stick-figure .legs::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 3px;
+  background: var(--green);
+  transform-origin: top center;
+}
+
+.stick-figure .legs::before {
+  right: 0;
+  transform: rotate(30deg);
+}
+
+.stick-figure .legs::after {
+  left: 0;
+  transform: rotate(-30deg);
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #e6edf3;
+}
+
+.tagline {
+  font-size: 1.1rem;
+  color: var(--green);
+  margin-top: 0.4rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #8b949e;
+  margin-top: 0.3rem;
+}
+
+/* ── Main ──────────────────────────────────────────────────────── */
+main {
+  flex: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  width: 100%;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Tree ──────────────────────────────────────────────────────── */
+.tree-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.root-node {
+  border-color: var(--blue);
+  background: #ddf4ff;
+  color: var(--blue);
+  font-size: 1.05rem;
+}
+
+.node-icon { font-size: 1.2rem; }
+
+/* Vertical connector from root to branches */
+.tree-connector.vertical {
+  width: 2px;
+  height: 28px;
+  background: var(--border);
+}
+
+/* Horizontal branch bar + leaf branches */
+.tree-branches {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  position: relative;
+  padding-top: 28px;
+}
+
+/* Horizontal bar across all branches */
+.branch-connector {
+  position: absolute;
+  top: 0;
+  left: calc(50% - (3 * (160px + 1.5rem) / 2));
+  width: calc(3 * 160px + 2 * 1.5rem);
+  height: 2px;
+  background: var(--border);
+}
+
+.branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 180px;
+  position: relative;
+}
+
+/* Vertical connector from bar to leaf node */
+.branch::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  width: 2px;
+  height: 28px;
+  background: var(--border);
+}
+
+.leaf-node {
+  flex-direction: column;
+  text-align: center;
+  gap: 0.3rem;
+  padding: 1rem;
+  width: 100%;
+}
+
+.leaf-node.vpc  { border-color: #1a7f37; background: #dafbe1; }
+.leaf-node.ec2  { border-color: #9a6700; background: #fff8c5; }
+.leaf-node.eks  { border-color: #8250df; background: #fbefff; }
+
+.checkmark { font-size: 1.3rem; }
+.node-title { font-size: 0.95rem; }
+
+.node-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── Deploy section ─────────────────────────────────────────────── */
+.deploy-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.code-block {
+  background: #0d1117;
+  color: #e6edf3;
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.deploy-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.deploy-btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.55rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.deploy-btn:hover { background: #238636; }
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
